@@ -1,0 +1,25 @@
+{
+  "name": "sse-application-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "author": "coderjs54",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:client": "pnpm --filter sse-application-client dev",
+    "dev:server": "pnpm --filter sse-application-server dev",
+    "build:client": "pnpm --filter sse-application-client build",
+    "preview:client": "pnpm --filter sse-application-client preview"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "vue": "^3.5.38"
+  },
+  "devDependencies": {
+    "marked": "^15.0.0",
+    "sass": "^1.101.0",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "vite": "^8.1.0"
+  },
+  "packageManager": "pnpm@10.34.1"
+}
