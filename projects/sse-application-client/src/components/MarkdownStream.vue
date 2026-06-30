@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, nextTick } from 'vue'
 import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 
 // 配置 marked
 marked.setOptions({
@@ -19,11 +20,13 @@ const sessionId = ref('')
 
 let eventSource = null
 
-// 实时将已接收的原始文本渲染为 HTML
+// 实时将已接收的原始文本渲染为 HTML（经过安全过滤）
 const renderedHtml = computed(() => {
   if (!rawText.value) return ''
   try {
-    return marked.parse(rawText.value)
+    const rawHtml = marked.parse(rawText.value)
+    // DOMPurify 会移除危险标签（script、iframe 等）和事件属性（onerror、onclick 等）
+    return DOMPurify.sanitize(rawHtml)
   } catch {
     return rawText.value
   }

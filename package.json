@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "cors": "^2.8.5",
+    "dompurify": "^3.4.11",
     "express": "^4.21.0",
     "vue": "^3.5.38"
   },
